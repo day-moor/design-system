@@ -1,0 +1,19 @@
+{
+  "name": "@daymoor/design-system",
+  "private": true,
+  "description": "Daymoor UI kit, design tokens and lint rules (monorepo)",
+  "license": "UNLICENSED",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "lint": "eslint packages --ext .ts,.tsx"
+  },
+  "devDependencies": {
+    "@daymoor/eslint-config": "^1.6.2",
+    "eslint": "^8.57.0",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.1.4"
+  }
+}

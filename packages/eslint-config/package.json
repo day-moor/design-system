@@ -1,0 +1,9 @@
+{
+  "name": "@daymoor/eslint-config",
+  "version": "1.6.2",
+  "description": "Shared ESLint rules for Daymoor TypeScript projects",
+  "license": "UNLICENSED",
+  "main": "index.js",
+  "peerDependencies": { "eslint": ">=8" },
+  "publishConfig": { "registry": "https://npm.int.daymoor.dev/" }
+}

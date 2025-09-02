@@ -1,0 +1,12 @@
+{
+  "name": "@daymoor/ui-kit",
+  "version": "3.2.0",
+  "description": "Daymoor React components",
+  "license": "UNLICENSED",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": { "@daymoor/tokens": "^2.1.0" },
+  "peerDependencies": { "react": ">=18" }
+}
