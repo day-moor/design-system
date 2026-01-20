@@ -1,6 +1,6 @@
 {
   "name": "@daymoor/tokens",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Daymoor design tokens: colours, type, spacing and radii",
   "license": "UNLICENSED",
   "main": "dist/tokens.json",

@@ -5,8 +5,8 @@ marketing sites. Browse every component in Storybook: https://design.daymoor.dev
 
 | Package | What it is | Version |
 |---|---|---|
-| `@daymoor/ui-kit` | React components (buttons, forms, shipment status, tables) | 3.3.0 |
-| `@daymoor/tokens` | Colours, type, spacing and radii as JSON and CSS variables | 2.0.0 |
+| `@daymoor/ui-kit` | React components (buttons, forms, shipment status, tables) | 3.4.0 |
+| `@daymoor/tokens` | Colours, type, spacing and radii as JSON and CSS variables | 2.1.0 |
 | `@daymoor/eslint-config` | Shared ESLint rules for our TypeScript projects | 1.6.2 |
 
 ## Installing
