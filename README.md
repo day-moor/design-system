@@ -30,7 +30,12 @@ npm run storybook     # http://localhost:6006
 npm run build         # builds every package into packages/*/dist
 ```
 
-Storybook is uploaded to https://design.daymoor.dev by hand after each release.
+Storybook is rebuilt and uploaded to https://design.daymoor.dev by the release workflow.
+
+## Releasing
+
+Releases are manual: run the **release** workflow from the Actions tab with the package to publish.
+Versions follow semver; breaking changes in `@daymoor/ui-kit` need a note in `CHANGELOG.md`.
 
 ## Owners
 

@@ -1,0 +1,39 @@
+# Manual only: Actions is disabled for this repository and releases are cut by hand from a laptop
+# while the internal runners are rebuilt. Kept so the steps are written down.
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to publish (ui-kit, tokens or eslint-config)
+        required: true
+        type: choice
+        options: [ui-kit, tokens, eslint-config]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: [self-hosted, linux, daymoor-build]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://npm.int.daymoor.dev/
+          scope: '@daymoor'
+      - run: npm ci
+      - run: npm run build --workspace packages/${{ inputs.package }}
+      - run: npm publish --workspace packages/${{ inputs.package }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.INTERNAL_NPM_TOKEN }}
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/daymoor-design-system-release
+          aws-region: ca-central-1
+      - run: npm run build-storybook && aws s3 sync storybook-static "s3://${STORYBOOK_BUCKET}" --delete
+        env:
+          STORYBOOK_BUCKET: ${{ vars.STORYBOOK_BUCKET }}
